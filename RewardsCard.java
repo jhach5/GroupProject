@@ -5,29 +5,27 @@
  * @author (Jad Hachem)
  * @version (a version number or a date)
  */
-public class RewardsCard
+public class RewardsCard extends CreditCard
 {
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class RewardsCard
-     */
-    public RewardsCard()
-    {
-        // initialise instance variables
-        x = 0;
+        private double fltRewards;
+    
+        RewardsCard(String strCardHolderName, String strBankName, double fltCreditLimit,
+        double fltCurrentBalance, double fltInterestRate, double fltRewards)
+        {
+            super(strCardHolderName, strBankName, fltCreditLimit, 
+            fltCurrentBalance, fltInterestRate);
+            
+            this.fltRewards = fltRewards;
+        }
+        
+        public double calculateRewards(double dblAmount)
+        {
+            
+        }
+        
+        public void addPurchase(double dblAmount)
+        {
+            
+        }
+    
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
-    }
-}
