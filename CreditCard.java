@@ -2,13 +2,13 @@
 /**
  * Write a description of class hi here.
  *
- * @author (your name)
+ * @author (Jad Hachem)
  * @version (a version number or a date)
  */
-public class hi
+public class CreditCard
 {
     public static void main(String[] args)
     {
-        String strHi;
+        
     }
 }
