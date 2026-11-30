@@ -2,7 +2,7 @@
 /**
  * Write a description of class RewardsCard here.
  *
- * @author (your name)
+ * @author (Jad Hachem)
  * @version (a version number or a date)
  */
 public class RewardsCard
