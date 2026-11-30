@@ -7,15 +7,20 @@
  */
 public class RewardsCard extends CreditCard
 {
-        private double fltRewards;
+        private double dblRewards;
     
-        RewardsCard(String strCardHolderName, String strBankName, double fltCreditLimit,
-        double fltCurrentBalance, double fltInterestRate, double fltRewards)
+        RewardsCard(String strCardHolderName, String strBankName, double dblCreditLimit,
+        double dblCurrentBalance, double dblInterestRate, double dblRewards)
         {
-            super(strCardHolderName, strBankName, fltCreditLimit, 
-            fltCurrentBalance, fltInterestRate);
+            super(strCardHolderName, strBankName, dblCreditLimit, 
+            dblCurrentBalance, dblInterestRate);
             
-            this.fltRewards = fltRewards;
+            this.dblRewards = dblRewards;
+        }
+        
+        public double getRewards()
+        {
+            return this.dblRewards;
         }
         
         public double calculateRewards(double dblAmount)

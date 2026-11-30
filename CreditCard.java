@@ -12,7 +12,7 @@ public class CreditCard
         private String strCardHolderName, strBankName;
         
         //declare variables of type float
-        private double fltCreditLimit, fltCurrentBalance, fltInterestRate;
+        private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
         
         //declare array of type string
         private String[][] arrTransactions;
@@ -21,14 +21,29 @@ public class CreditCard
         private byte bytTransactionsCount;
         
         
-        CreditCard(String strCardHolderName, String strBankName, double fltCreditLimit,
-        double fltCurrentBalance, double fltInterestRate)
+        CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
+        double dblCurrentBalance, double dblInterestRate)
         {
             this.strCardHolderName = strCardHolderName;
             this.strBankName = strBankName;
-            this.fltCreditLimit = fltCreditLimit;
-            this.fltCurrentBalance = fltCurrentBalance;
-            this.fltInterestRate = fltInterestRate;
+            this.dblCreditLimit = dblCreditLimit;
+            this.dblCurrentBalance = dblCurrentBalance;
+            this.dblInterestRate = dblInterestRate;
+        }
+        
+        public double getCreditLimit()
+        {
+            return this.dblCreditLimit;
+        }
+        
+        public double getCurrentBalance()
+        {
+            return this.dblCurrentBalance;
+        }
+        
+        public double getInterestRate()
+        {
+            return this.dblInterestRate;
         }
         
         public double calculateAvailableCredit()
@@ -47,6 +62,11 @@ public class CreditCard
         }
         
         public void printTransaction()
+        {
+            
+        }
+        
+        public double GetBank()
         {
             
         }
