@@ -24,7 +24,7 @@ public class Main
             for (int intI = 0; intI < arrSavedCards.size(); intI++)
             {
                 manager.addCard(arrSavedCards.get(intI));//addCard should be done in an another method
-            }
+            }//ciso
         }
         
         while (intChoice != 10)
