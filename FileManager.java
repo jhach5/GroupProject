@@ -5,7 +5,7 @@
  * @author (your name)
  * @version (a version number or a date)
  */
-public class hi
+public class FileManager
 {
     public static void main(String[] args)
     {
