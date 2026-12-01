@@ -1,80 +1,132 @@
-/**
- * Write a description of class hello here.
+
+/** * Description:
+ * Methods:
+ * addCard() and removeCard(): Add or remove a card.
+ * searchCard(): Sequential search by bank name or cardholder name.
+ * sortCards(): Insertion sort by current balance.
+ * sortCardsByLimit(): Insertion sort by credit limit.
+ * getCards() and setCards(): Get or replace the list of cards.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Kathiron Logeesan)
+ * @version (Nov, 30,2026)
  */
-import java.util.ArrayList; // Needed for the list of cards
 
-// Author: Kathiron Logeesan (written with help from Claude)
-// Manages the collection of credit cards: add, remove, search and sort
-public class CreditCardManager {
+// Needed for the list of cards
+import java.util.ArrayList;
 
-    private ArrayList<CreditCard> arrCards = new ArrayList<CreditCard>(); // Stores all the cards
+public class CreditCardManager
+{
+
+    // Stores all the cards
+    private ArrayList<CreditCard> arrCards = new ArrayList<CreditCard>();
 
     // Adds a card to the list
-    public void addCard(CreditCard crdCard) { // Start of the addCard method
-        if (crdCard != null) { // Only add a card that exists
-            arrCards.add(crdCard); // Put the card at the end of the list
-        } // End of block
-    } // End of method
+    public void addCard(CreditCard crdCard)
+    {
+        // Only add a card that exists
+        if (crdCard != null)
+        {
+            // Put the card at the end of the list
+            arrCards.add(crdCard);
+        }
+    }
 
     // Removes the first card with a matching bank name
-    public boolean removeCard(String strBankName) { // Start of the removeCard method
-        for (int intIndex = 0; intIndex < arrCards.size(); intIndex++) { // Check each card
-            if (arrCards.get(intIndex).getBankName().equalsIgnoreCase(strBankName.trim())) { // Compare bank names
-                arrCards.remove(intIndex); // Remove the matching card
-                return true; // A card was removed
-            } // End of block
-        } // End of block
-        return false; // No card matched
-    } // End of method
+    public boolean removeCard(String strBankName)
+    {
+        // Check each card
+        for (int intIndex = 0; intIndex < arrCards.size(); intIndex++)
+        {
+            // Compare bank names
+            if (arrCards.get(intIndex).getBankName().equalsIgnoreCase(strBankName))
+            {
+                // Remove the matching card
+                arrCards.remove(intIndex);
+                // A card was removed
+                return true;
+            }
+        }
+        // No card matched
+        return false;
+    }
 
     // Sequential search by bank name or cardholder name
-    public CreditCard searchCard(String strSearchTerm) { // Start of the searchCard method
-        String strTerm = strSearchTerm.trim(); // Remove extra spaces
-        for (CreditCard crdCard : arrCards) { // Check each card
-            if (crdCard.getBankName().equalsIgnoreCase(strTerm)
-                    || crdCard.getCardholderName().equalsIgnoreCase(strTerm)) { // Compare both names
-                return crdCard; // Return the first match
-            } // End of block
-        } // End of block
-        return null; // No card matched
-    } // End of method
+    public CreditCard searchCard(String strSearchTerm)
+    {
+        // Check each card
+        for (int intIndex = 0; intIndex < arrCards.size(); intIndex++)
+        {
+            // Get the card at this position
+            CreditCard crdCard = arrCards.get(intIndex);
+            // Compare the search term with both names
+            if (crdCard.getBankName().equalsIgnoreCase(strSearchTerm) || crdCard.getCardholderName().equalsIgnoreCase(strSearchTerm))
+            {
+                // Return the first match
+                return crdCard;
+            }
+        }
+        // No card matched
+        return null;
+    }
 
     // Insertion sort by current balance, lowest to highest
-    public void sortCards() { // Start of the sortCards method
-        for (int intIndex = 1; intIndex < arrCards.size(); intIndex++) { // Start at the second card
-            CreditCard crdCurrent = arrCards.get(intIndex); // Card being inserted
-            int intPrevious = intIndex - 1; // Index of the card before it
-            while (intPrevious >= 0 && arrCards.get(intPrevious).getCurrentBalance() > crdCurrent.getCurrentBalance()) { // Larger balance
-                arrCards.set(intPrevious + 1, arrCards.get(intPrevious)); // Shift it to the right
-                intPrevious--; // Move left
-            } // End of block
-            arrCards.set(intPrevious + 1, crdCurrent); // Insert the card
-        } // End of block
-    } // End of method
+    public void sortCards()
+    {
+        // Start at the second card
+        for (int intIndex = 1; intIndex < arrCards.size(); intIndex++)
+        {
+            // Card being inserted
+            CreditCard crdCurrent = arrCards.get(intIndex);
+            
+            // Index of the card before it
+            int intPrevious = intIndex - 1;
+            // Larger balance
+            while (intPrevious >= 0 && arrCards.get(intPrevious).getCurrentBalance() > crdCurrent.getCurrentBalance())
+            {
+                // Shift it to the right
+                arrCards.set(intPrevious + 1, arrCards.get(intPrevious));
+                // Move left
+                intPrevious--;
+            }
+            // Insert the card
+            arrCards.set(intPrevious + 1, crdCurrent);
+        }
+    }
 
     // Insertion sort by credit limit, lowest to highest
-    public void sortCardsByLimit() { // Start of the sortCardsByLimit method
-        for (int intIndex = 1; intIndex < arrCards.size(); intIndex++) { // Start at the second card
-            CreditCard crdCurrent = arrCards.get(intIndex); // Card being inserted
-            int intPrevious = intIndex - 1; // Index of the card before it
-            while (intPrevious >= 0 && arrCards.get(intPrevious).getCreditLimit() > crdCurrent.getCreditLimit()) { // Larger limit
-                arrCards.set(intPrevious + 1, arrCards.get(intPrevious)); // Shift it to the right
-                intPrevious--; // Move left
-            } // End of block
-            arrCards.set(intPrevious + 1, crdCurrent); // Insert the card
-        } // End of block
-    } // End of method
+    public void sortCardsByLimit()
+    {
+        // Start at the second card
+        for (int intIndex = 1; intIndex < arrCards.size(); intIndex++)
+        {
+            // Card being inserted
+            CreditCard crdCurrent = arrCards.get(intIndex);
+            // Index of the card before it
+            int intPrevious = intIndex - 1;
+            // Larger limit
+            while (intPrevious >= 0 && arrCards.get(intPrevious).getCreditLimit() > crdCurrent.getCreditLimit())
+            {
+                // Shift it to the right
+                arrCards.set(intPrevious + 1, arrCards.get(intPrevious));
+                // Move left
+                intPrevious--;
+            }
+            // Insert the card
+            arrCards.set(intPrevious + 1, crdCurrent);
+        }
+    }
 
     // Gives Main and FileManager the list of cards
-    public ArrayList<CreditCard> getCards() { // Start of the getCards method
-        return arrCards; // Return the list
-    } // End of method
+    public ArrayList<CreditCard> getCards()
+    {
+        // Return the list
+        return arrCards;
+    }
 
     // Replaces the list with the cards loaded from the file
-    public void setCards(ArrayList<CreditCard> arrLoadedCards) { // Start of the setCards method
-        arrCards = arrLoadedCards; // Store the loaded list
-    } // End of method
-} // End of class
+    public void setCards(ArrayList<CreditCard> arrLoadedCards)
+    {
+        // Store the loaded list
+        arrCards = arrLoadedCards;
+    }
+}
