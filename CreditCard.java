@@ -29,9 +29,34 @@ public class CreditCard implements Serializable
         this.dblInterestRate = dblInterestRate;
     }
     
+    public String getCardHolderName()
+    {
+        return this.strCardHolderName;
+    }
+    
+    public void setCardHolderName(String CardHolderName)
+    {
+        this.strCardHolderName = CardHolderName;
+    }
+    
+    public String getBankName()
+    {
+        return this.strBankName;
+    }
+    
+    public void setBankName(String BankName)
+    {
+        this.strBankName = BankName;
+    }
+    
     public double getCreditLimit()
     {
         return this.dblCreditLimit;
+    }
+    
+    public void setCreditLimit(double creditLimit)
+    {
+        this.dblCreditLimit = creditLimit;
     }
     
     public double getCurrentBalance()
@@ -39,19 +64,37 @@ public class CreditCard implements Serializable
         return this.dblCurrentBalance;
     }
     
+    public void setCurrentBalance(double currentBalance)
+    {
+        this.dblCurrentBalance = currentBalance;
+    }
+    
     public double getInterestRate()
     {
         return this.dblInterestRate;
     }
     
+    public void setInterestRate(double interestRate)
+    {
+        this.dblInterestRate = interestRate;
+    }
+    
     public double calculateAvailableCredit()
     {
+        double AvailableCredit;
         
+        AvailableCredit = (this.dblCreditLimit - this.dblCurrentBalance);
+        
+        return  AvailableCredit;
     }
     
     public float calculateUtilization()
     {
+        float CreditUtilization;
         
+        CreditUtilization = (float)((this.dblCurrentBalance / this.dblCreditLimit)*100);
+        
+        return CreditUtilization;
     }
     
     public void purchaseAmount(double dblAmount)
