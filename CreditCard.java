@@ -5,7 +5,7 @@
  * @version (a version number or a date)
  */
 import java.io.Serializable;
-public class CreditCard implements Serializable
+public class CreditCard extends Transaction implements Serializable 
 {
     //declare variables of type string
     private String strCardHolderName, strBankName; 
@@ -97,9 +97,13 @@ public class CreditCard implements Serializable
         return CreditUtilization;
     }
     
-    public void purchaseAmount(double dblAmount)
+    public double purchaseAmount()
     {
+        double PurchaseAmount;
         
+        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
+        
+        return PurchaseAmount;
     }
     
     public void printTransaction()
