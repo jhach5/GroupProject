@@ -111,5 +111,9 @@ public class CreditCard implements Serializable
     {
         
     }
-        
+    
+    public String toString()
+    {
+        return "The available credit on this card is: " + calc
+    }
 } 
