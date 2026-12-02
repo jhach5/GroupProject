@@ -5,11 +5,12 @@
  * @version (a version number or a date)
  */
 import java.io.Serializable;
-public class CreditCard implements Serializable
+public class CreditCard implements Serializable 
 {
     //declare variables of type string
     private String strCardHolderName, strBankName; 
     //declare variables of type float
+    //why is there two diff vard for limit etc 
     private double fltCreditLimit, fltCurrentBalance, fltInterestRate;
     //declare variables of type float
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
@@ -97,9 +98,13 @@ public class CreditCard implements Serializable
         return CreditUtilization;
     }
     
-    public void purchaseAmount(double dblAmount)
+    public double purchaseAmount()
     {
+        double PurchaseAmount;
         
+        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
+        
+        return PurchaseAmount;
     }
     
     public void printTransaction()

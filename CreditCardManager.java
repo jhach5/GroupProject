@@ -64,7 +64,7 @@ public class CreditCardManager
             // Get the card at this position
             CreditCard crdCard = arrCards.get(intIndex);
             // Compare the search term with both names
-            if (crdCard.getBankName().equalsIgnoreCase(strSearchTerm) || crdCard.getCardholderName().equalsIgnoreCase(strSearchTerm))
+            if (crdCard.getBankName().equalsIgnoreCase(strSearchTerm) || crdCard.getCardHolderName().equalsIgnoreCase(strSearchTerm))
             {
                 // Return the first match
                 return crdCard;
