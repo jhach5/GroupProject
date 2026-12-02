@@ -270,9 +270,5 @@ public class Main
                     break;
             }
         }while(bytChoice!=10);
-        
-    
-        
-    
     }
 }
