@@ -30,7 +30,7 @@ public class StudentCard extends CreditCard
    StudentCard()
    {
        //call super class from credit card to send in all the info
-       super("Unknown", "Unknown", 0, 0, 0);
+       super();
         
        //create the constructor for the schoolname
        this.strSchoolName = "Unknown";
