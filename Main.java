@@ -148,27 +148,121 @@ public class Main
                     break;
                 case 2: 
                     //will remove credit card
+                    System.out.println("Enter bank name to remove:");
+                    strSearch = input.nextLine();
+                    if (manager.removeCard(strSearch))
+                    {
+                        System.out.println("Credit card removed successfully.");
+                    }
+                    else
+                    {
+                        System.out.println("Card not found.");
+                    }
                     break;
                 case 3:
-                    //will view all the credit cards
+                    // View all credit cards
+                    if (manager.getCards().isEmpty())
+                    {
+                        System.out.println("No credit cards found.");
+                    }
+                    else
+                    {
+                        for (int i = 0; i < manager.getCards().size(); i++)
+                        {
+                            CreditCard card = manager.getCards().get(i);
+                            System.out.println(card);
+                            if (card.calculateUtilization() > 30)
+                            {
+                                System.out.println("Warning: High credit utilization!");
+                            }
+                            System.out.println("--------------------");
+                        }
+                    }
                     break;
                 case 4: 
                     //will search for a credit card
+                    System.out.println("Enter bank name to search:");
+                    strSearch = input.nextLine();
+                    CreditCard found = manager.searchCard(strSearch);
+                    if (found != null)
+                    {
+                        System.out.println(found);
+                        System.out.println("Available Credit: $" + found.calculateAvailableCredit());
+                        System.out.println("Utilization: " + found.calculateUtilization() + "%");
+                    }
+                    else
+                    {
+                        System.out.println("Card not found.");
+                    }
                     break;
                 case 5:
                     //sort credit cards
+                    manager.sortCards();
+                    System.out.println("Credit cards sorted by current balance.");
                     break;
                 case 6:
                     //will record a purcahse
+                    System.out.println("Enter bank name:");
+                    strSearch = input.nextLine();
+                    CreditCard purchaseCard = manager.searchCard(strSearch);
+
+                    if (purchaseCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        System.out.println("Enter purchase amount:");
+                        fltAmount = Float.parseFloat(input.nextLine());
+                        System.out.println("Enter date (YYYY-MM-DD):");
+                        String strDate = input.nextLine();
+
+                        Transaction t = new Transaction("Purchase", fltAmount, strDate);
+                        purchaseCard.setCurrentBalance(purchaseCard.getCurrentBalance() + fltAmount);
+                        System.out.println("Recorded: " + t);
+                    }
                     break;
                 case 7:
                     //makes a payment
+                    System.out.println("Enter bank name:");
+                    strSearch = input.nextLine();
+                    CreditCard paymentCard = manager.searchCard(strSearch);
+
+                    if (paymentCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        System.out.println("Enter payment amount:");
+                        fltAmount = Float.parseFloat(input.nextLine());
+                        System.out.println("Enter date (YYYY-MM-DD):");
+                        String strDate = input.nextLine();
+
+                        Transaction t = new Transaction("Payment", fltAmount, strDate);
+                        paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - fltAmount);
+                        System.out.println("Recorded: " + t);
+                    }
                     break;
                 case 8:
                     //view transaction history 
+                    System.out.println("Enter bank name:");
+                    strSearch = input.nextLine();
+                    CreditCard historyCard = manager.searchCard(strSearch);
+
+                    if (historyCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        historyCard.printTransaction();
+                    }
                     break;
                 case 9:
                     //save info
+                    FileManager.saveCards(manager.getCards());
+                    System.out.println("Information saved.");
                     break;
                 case 10:
                     //will exit system
