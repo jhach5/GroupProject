@@ -1,5 +1,3 @@
-// Needed for keyboard input
-import java.util.Scanner;
 
 /**
  * Description:
@@ -9,6 +7,8 @@ import java.util.Scanner;
  * @author (Kathiron Logeesan, and alina)
  * @version (Dec, 1,2026)
  */
+// Needed for keyboard input
+import java.util.Scanner;
 public class Main
 {
     public static void main(String[] args)
