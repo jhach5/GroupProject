@@ -2,38 +2,54 @@
  * Write a description of class hi here.
  *
  * @author (Jad Hachem)
- * @version (a version number or a date)
+ * @version (Dec 1)
  */
 import java.io.Serializable;
-public class CreditCard extends Transaction implements Serializable 
+public class CreditCard implements Serializable 
 {
     //declare variables of type string
     private String strCardHolderName, strBankName; 
-    //declare variables of type float
-    //why is there two diff vard for limit etc 
-    private double fltCreditLimit, fltCurrentBalance, fltInterestRate;
-    //declare variables of type float
+    //declare variables of type double
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
     //declare 2dArray of type string
     private String[] arrTransactions;
     //declare variable of type byte
+<<<<<<< HEAD
     private byte bytTransactionsCount;
     //declare variable of type byte for recursion
     byte bytIndex;
     
+=======
+    private byte bytTransactionsCount=0;
+>>>>>>> 6bbfe258c1aafdd1b999fd58052e2443dea2c888
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
-    double dblCurrentBalance, double dblInterestRate)
+    double dblCurrentBalance, double dblInterestRate, String[][] arrTransactions)
     {
         this.strCardHolderName = strCardHolderName;
         this.strBankName = strBankName;
         this.dblCreditLimit = dblCreditLimit;
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
+<<<<<<< HEAD
         
         bytTransactionsCount++;
+=======
+        //set the 2d array indexs to the constantcs 
+        this.arrTransactions= new String[100][3];
+>>>>>>> 6bbfe258c1aafdd1b999fd58052e2443dea2c888
     }
     
+    //create a default constructor for creditcard
+    CreditCard()
+    {
+        this.strCardHolderName = "Unknown";
+        this.strBankName = "Unknown";
+        this.dblCreditLimit = 0.0;
+        this.dblCurrentBalance =0.0;
+        this.dblInterestRate = 0.0;
+    }
+
     public String getCardHolderName()
     {
         return this.strCardHolderName;

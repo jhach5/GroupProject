@@ -9,7 +9,7 @@ import java.util.Scanner;
  * @author (Kathiron Logeesan, written with help from Claude)
  * @version (Dec, 1,2026)
  */
-public class Main
+public class MainMenu
 {
     public static void main(String[] args)
     {

@@ -3,7 +3,7 @@
  * Description: This class will store purchase or payment type, transaction amount
  * and transaction date
  * 
- * @author (your name)
+ * @author (Daniele)
  * @version (a version number or a date)
  */
 
