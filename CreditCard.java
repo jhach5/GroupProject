@@ -9,15 +9,12 @@ public class CreditCard extends Transaction implements Serializable
 {
     //declare variables of type string
     private String strCardHolderName, strBankName; 
-    //declare variables of type float
-    //why is there two diff vard for limit etc 
-    private double fltCreditLimit, fltCurrentBalance, fltInterestRate;
-    //declare variables of type float
+    //declare variables of type double
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
     //declare array of type string
     private String[][] arrTransactions;
     //declare variable of type byte
-    private byte bytTransactionsCount;
+    private byte bytTransactionsCount=0;
     
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
@@ -29,6 +26,7 @@ public class CreditCard extends Transaction implements Serializable
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
     }
+
     
     public String getCardHolderName()
     {

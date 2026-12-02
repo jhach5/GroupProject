@@ -2,7 +2,7 @@
  * Description: This class will save credit cards to a file, load previously saved
  * credit cards and handle all file exceptions
  *
- * @author (Alina)
+ * @author (Alina Rehman)
  * @version (Nov 30, 2026)
  */
 //import IO java library to be able filereader
@@ -71,7 +71,7 @@ public class FileManager
         catch (FileNotFoundException e)
         {
             System.out.println("Error: Cannot open file for reading");
-            //retirn array so if no credit cards it just retunrs empty arratlist
+            //retirn array so if no credit cards it just retunrs empty arratlist fro all
             return new ArrayList<CreditCard>();
         }
         catch (IOException e)
