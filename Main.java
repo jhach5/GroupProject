@@ -34,12 +34,11 @@ public class Main
         String strSearch;
     
         // Numbers entered by the user
-        float dblCreditLimit = 0;
-        float dblCurrentBalance = 0;
-        float dblInterestRate = 0;
-        float fltRewardRate = 0;
-        float fltAmount = 0;
-        int intGraduationYear = 0;
+        double dblCreditLimit = 0;
+        double dblCurrentBalance = 0;
+        double dblInterestRate = 0;
+        double dblRewardRate = 0;
+        double dblAmount = 0;
         
         
         // True when the input is not valid
@@ -126,24 +125,36 @@ public class Main
                     
                     //ask for credit limit
                     System.out.println("Enter credit limit:");
-                    //dblCreditLimit = Double.parseDouble(input.nextLine());
+                    dblCreditLimit = Double.parseDouble(input.nextLine());
                     
                     //ask for current balance
                     System.out.println("Enter current balance:");
-                    //dblCurrentBalance = Double.parseDouble(input.nextLine());
+                    dblCurrentBalance = Double.parseDouble(input.nextLine());
                     
                     //ask for intrest rate
                     System.out.println("Enter interest rate:");
-                    //dblInterestRate = Double.parseDouble(input.nextLine());
+                    dblInterestRate = Double.parseDouble(input.nextLine());
                     
                     //create an if sttamnet to see what card type user wants
                     if(bytType==1)
                     {
-                        CreditCard crd= new CreditCard(strCardHolderName, strBankName,
+                        //create nthe credit card son
+                        CreditCard crd= new CreditCard(strCardHolderName, strBankName, 
                         dblCreditLimit, dblCurrentBalance, dblInterestRate);
                         
                         //add the card to the manger arraylist
                         manager.addCard(crd);
+                        
+                        //output success message
+                         System.out.println("Credit card successfully added!");
+                    }
+                    else if(bytType==2)
+                    {
+                        //ask user for rewards rate
+                        System.out.println("Enter rewards rate");
+                        dblRewardRate = Double.parseDouble(input.nextLine());
+                        
+                        //create a rewards card
                     }
                     break;
                 case 2: 
@@ -213,12 +224,12 @@ public class Main
                     else
                     {
                         System.out.println("Enter purchase amount:");
-                        fltAmount = Float.parseFloat(input.nextLine());
+                        dblAmount = Float.parseFloat(input.nextLine());
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
 
-                        Transaction t = new Transaction("Purchase", fltAmount, strDate);
-                        purchaseCard.setCurrentBalance(purchaseCard.getCurrentBalance() + fltAmount);
+                        Transaction t = new Transaction("Purchase", dblAmount, strDate);
+                        purchaseCard.setCurrentBalance(purchaseCard.getCurrentBalance() + dblAmount);
                         System.out.println("Recorded: " + t);
                     }
                     break;
@@ -235,12 +246,12 @@ public class Main
                     else
                     {
                         System.out.println("Enter payment amount:");
-                        fltAmount = Float.parseFloat(input.nextLine());
+                        dblAmount = Float.parseFloat(input.nextLine());
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
 
-                        Transaction t = new Transaction("Payment", fltAmount, strDate);
-                        paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - fltAmount);
+                        Transaction t = new Transaction("Payment", dblAmount, strDate);
+                        paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - dblAmount);
                         System.out.println("Recorded: " + t);
                     }
                     break;

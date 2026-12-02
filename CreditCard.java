@@ -12,20 +12,18 @@ public class CreditCard implements Serializable
     //declare variables of type double
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
     //declare array of type string
-    private String[][] arrTransactions;
+    private String[][] arrTransactions= new String[100][3];
     //declare variable of type byte
     private byte bytTransactionsCount=0;
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
-    double dblCurrentBalance, double dblInterestRate, String[][] arrTransactions)
+    double dblCurrentBalance, double dblInterestRate)
     {
         this.strCardHolderName = strCardHolderName;
         this.strBankName = strBankName;
         this.dblCreditLimit = dblCreditLimit;
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
-        //set the 2d array indexs to the constantcs 
-        this.arrTransactions= new String[100][3];
     }
     
     //create a default constructor for creditcard
