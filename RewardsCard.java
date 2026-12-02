@@ -25,12 +25,15 @@ public class RewardsCard extends CreditCard
         
         public double calculateRewards(double dblAmount)
         {
-            
+            return this.dblRewards;
         }
         
-        public void addPurchase(double dblAmount)
+        @override
+        public void addPurchase()
         {
+            double totalCredit;
             
+            totalCredit = (this.dblRewards + super.dblCurrentBalance);
         }
     
     }

@@ -14,10 +14,12 @@ public class CreditCard extends Transaction implements Serializable
     private double fltCreditLimit, fltCurrentBalance, fltInterestRate;
     //declare variables of type float
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
-    //declare array of type string
-    private String[][] arrTransactions;
+    //declare 2dArray of type string
+    private String[] arrTransactions;
     //declare variable of type byte
     private byte bytTransactionsCount;
+    //declare variable of type byte for recursion
+    byte bytIndex;
     
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
@@ -28,6 +30,8 @@ public class CreditCard extends Transaction implements Serializable
         this.dblCreditLimit = dblCreditLimit;
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
+        
+        bytTransactionsCount++;
     }
     
     public String getCardHolderName()
@@ -107,9 +111,16 @@ public class CreditCard extends Transaction implements Serializable
         return PurchaseAmount;
     }
     
-    public void printTransaction()
+    public void printMain()
     {
-        System.out.println(super.toString());
+        byte printTransactionMain;
+        
+        printTransactionMain = printTransaction(this.bytTransactionsCount, (byte)0);
+    }
+    
+    public byte printTransaction(byte bytTransactionsCount, byte index)
+    {
+        if(index <= 
     }
     
     public String toString()
