@@ -23,14 +23,17 @@ public class RewardsCard extends CreditCard
             return this.dblRewards;
         }
         
+        //computes the cashback rewards earned for a given purchase amount
         public double calculateRewards(double dblAmount)
         {
-            
+           //return //create tge double transactuions 
         }
         
+        //records the purchase on the balance and adds the earned cashback rewards
         public void addPurchase(double dblAmount)
         {
-            
+            //is it printing? might need to fix, recording as in storing??
+            //System.out.println(dblAmount+dblCashBackRate);
         }
     
     }
