@@ -6,7 +6,7 @@ import java.util.Scanner;
  * Create a Main class that starts CreditTrack.
  * main(): Loads the saved cards, creates the menu and handles the user's choices.
  *
- * @author (Kathiron Logeesan (written with help from Claude), and alina)
+ * @author (Kathiron Logeesan, and alina)
  * @version (Dec, 1,2026)
  */
 public class Main
