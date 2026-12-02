@@ -38,12 +38,12 @@ public class Transaction
     {
         return this.fltAmount;
     }
-
+    // Returns the date when the transaction occurred
     public String getDate()
     {
         return this.strDate;
     }
-    
+    // Converts transaction attributes into a 3-element String array for the 2D history table
     public String[] toRowArray()
     {
         String[] arrRow = new String[3];
@@ -52,7 +52,7 @@ public class Transaction
         arrRow[2] = this.strDate;
         return arrRow;
     }
-    
+    // Returns a formatted summary string of the transaction
     public String toString()
     {
         return this.strType + " | $" + this.fltAmount + " | Date: " + this.strDate;
