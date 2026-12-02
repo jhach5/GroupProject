@@ -18,13 +18,6 @@ public class Main
         // Create the card manager
         
         CreditCardManager manager = new CreditCardManager();
-        
-<<<<<<< HEAD
-        // Load the saved cards
-=======
-        //Load the saved cards
->>>>>>> c435354c345367c4ec4144b92c1be92cb5266bea
-        manager.setCards(FileManager.loadCards());
 
         // Menu, card type and sort choices
         byte bytChoice = 0;
@@ -46,6 +39,8 @@ public class Main
         
         // True when the input is not valid
         boolean bolError;
+        
+        String strResponse;
 
         // Repeat the menu until the user exits
         do
@@ -91,6 +86,10 @@ public class Main
                 }
             }
             while (bolError);
-        }
+            
+            System.out.println("Would you like to exit?");
+            
+            strResponse = new Scanner(System.in).nextLine();
+        }while(strResponse.equalsIgnoreCase("no"));
     }
 }
