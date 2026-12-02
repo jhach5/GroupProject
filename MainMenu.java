@@ -19,7 +19,11 @@ public class Main
         
         CreditCardManager manager = new CreditCardManager();
         
+<<<<<<< HEAD
         // Load the saved cards
+=======
+        //Load the saved cards
+>>>>>>> c435354c345367c4ec4144b92c1be92cb5266bea
         manager.setCards(FileManager.loadCards());
 
         // Menu, card type and sort choices
