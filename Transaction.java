@@ -14,25 +14,26 @@ public class Transaction
     private String strType;
     private float fltAmount;
     private String strDate;
-
+    // Default constructor i
     public Transaction()
     {
         this.strType = "unknown";
         this.fltAmount = 0.0f;
         this.strDate = "unknown";
     }
+    // Default constructor initializes fields with placeholder values
     public Transaction(String strType, float fltAmount, String strDate)
     {
         this.strType = strType;
         this.fltAmount = fltAmount;
         this.strDate = strDate;
     }
-    
+    // Returns the type of transactio
     public String getType()
     {
         return this.strType;
     }
-
+    // Returns the monetary amount of the transaction
     public float getAmount()
     {
         return this.fltAmount;
