@@ -112,11 +112,6 @@ public class CreditCard extends Transaction implements Serializable
         System.out.println(super.toString());
     }
     
-    public double GetBank()
-    {
-        
-    }
-    
     public String toString()
     {
         return "The available credit on this card is: " + calculateAvailableCredit()
