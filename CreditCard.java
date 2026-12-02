@@ -14,14 +14,16 @@ public class CreditCard implements Serializable
     //declare 2dArray of type string
     private String[] arrTransactions;
     //declare variable of type byte
-<<<<<<< HEAD
+
     private byte bytTransactionsCount;
     //declare variable of type byte for recursion
     byte bytIndex;
     
-=======
+
     private byte bytTransactionsCount=0;
->>>>>>> 6bbfe258c1aafdd1b999fd58052e2443dea2c888
+
+    private byte bytTransactionsCount=0;
+
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
     double dblCurrentBalance, double dblInterestRate, String[][] arrTransactions)
@@ -31,13 +33,16 @@ public class CreditCard implements Serializable
         this.dblCreditLimit = dblCreditLimit;
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
-<<<<<<< HEAD
+
         
         bytTransactionsCount++;
-=======
+
         //set the 2d array indexs to the constantcs 
         this.arrTransactions= new String[100][3];
->>>>>>> 6bbfe258c1aafdd1b999fd58052e2443dea2c888
+
+        //set the 2d array indexs to the constantcs 
+        this.arrTransactions= new String[100][3];
+
     }
     
     //create a default constructor for creditcard
