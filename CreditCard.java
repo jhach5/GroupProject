@@ -11,24 +11,16 @@ public class CreditCard implements Serializable
     private String strCardHolderName, strBankName; 
     //declare variables of type double
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
-    //declare 2dArray of type string
-    private String[] arrTransactions;
+
+    //declare array of type string
+    private String[][] arrTransactions= new String[100][3];
+
     //declare variable of type byte
 
 
     private byte bytTransactionsCount;
     //declare variable of type byte for recursion
     byte bytIndex;
-    
-
-    private byte bytTransactionsCount=0;
-
-    private byte bytTransactionsCount=0;
-
-
-    private byte bytTransactionsCount=0;
-
-    private byte bytTransactionsCount=0;
 
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
@@ -130,6 +122,11 @@ public class CreditCard implements Serializable
     
     public float calculateUtilization()
     {
+        if(this.dblCreditLimit == 0)
+        {
+            return 0;
+        }
+        
         float CreditUtilization;
         
         CreditUtilization = (float)((this.dblCurrentBalance / this.dblCreditLimit)*100);
@@ -137,25 +134,81 @@ public class CreditCard implements Serializable
         return CreditUtilization;
     }
     
-    public double purchaseAmount()
+    public void addPurchase(double dblAmount, String strDate)
     {
-        double PurchaseAmount;
+        //add purchase amount to current balance
+        this.dblCurrentBalance = this.dblCurrentBalance + dblAmount;
         
-        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
-        
-        return PurchaseAmount;
+        //record the purchase in transaction history
+        addTransaction("Purchase", String.valueOf(dblAmount), strDate);
     }
     
-    public void printMain()
+    public void addTransaction(String strType, String strAmount, String strDate)
+
     {
+
         byte printTransactionMain;
         
         printTransactionMain = printTransaction(this.bytTransactionsCount, (byte)0);
     }
     
-    public byte printTransaction(byte bytTransactionsCount, byte index)
+    public byte printTransaction(byte bytTransactionsCount, String strType,
+    String strAmount, String strDate)
     {
-        if(index <= 
+        if(bytTransactionsCount < arrTransactions.length)
+        {
+            //adds at the transaction number row, and transaction type column
+            arrTransactions[bytTransactionsCount][0] = strType;
+            //adds at the transaction number row, and transaction amount column
+            arrTransactions[bytTransactionsCount][1] = strAmount;
+            //adds at the transaction number row, and transaction date column
+            arrTransactions[bytTransactionsCount][2] = strDate;
+
+            //Transaction variable increments
+            bytTransactionsCount++;
+        }
+        else
+        {
+            //if limit is reached, output is printed
+            System.out.println("Transaction limit reached.");
+        }
+    }
+    
+    public void mainPrintTransaction()
+    {
+        //call method and set starting point
+        printTransaction(0);
+    }
+    
+    public void makePayment(double dblAmount, String strDate)
+    {
+        //subtract payment from current balance
+        this.dblCurrentBalance = this.dblCurrentBalance - dblAmount;
+    
+        //record payment in transaction history
+        addTransaction("Payment", String.valueOf(dblAmount), strDate);
+    }
+    
+    public void printTransaction(int index)
+    {
+        //base case
+        if(index >= bytTransactionsCount)
+        {
+            return;
+        }
+        
+        //this indicates the transaction its at
+        System.out.println("Transaction " + (index + 1));
+        //column 1 is where transaction types are
+        System.out.println("Transaction type" + arrTransactions[index][0]);
+        //column 2 is where transaction amount is
+        System.out.println("Transaction amount" + arrTransactions[index][1]);
+        //column 3 is where transaction date is 
+        System.out.println("Transaction date" + arrTransactions[index][2] + "\n");
+        
+        //recursive call
+        printTransaction(index + 1);
+
     }
     
     public String toString()
