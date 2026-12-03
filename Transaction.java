@@ -4,10 +4,8 @@
  * and transaction date
  * 
  * @author (Daniele)
- * @version (a version number or a date)
+ * @version (Dec 1, 2026)
  */
-
-
 public class Transaction
 {
     // Private instance variables

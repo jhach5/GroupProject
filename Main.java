@@ -1,19 +1,17 @@
-// Needed for keyboard input
-import java.util.Scanner;
-
 /**
  * Description:
- * Create a Main class that starts CreditTrack.
  * main(): Loads the saved cards, creates the menu and handles the user's choices.
- *
+ * 
  * @author (Kathiron Logeesan, and alina)
  * @version (Dec, 1,2026)
  */
+// Needed for keyboard input
+import java.util.Scanner;
 public class Main
 {
     public static void main(String[] args)
     {
-        // Create the Scanner to read from the keyboard
+        //Create the Scanner to read from the keyboard
         Scanner input = new Scanner(System.in);
         
         // Create the card manager
@@ -44,7 +42,7 @@ public class Main
         // True when the input is not valid
         boolean bolError;
 
-        // Repeat the menu until the user exits
+        // Repeat the menu until the user exits/// done by kathiron
         do
         {
             // Ask for a menu choice
@@ -56,7 +54,7 @@ public class Main
                 {
                     // Show the menu and convert the choice to a number
                     System.out.println(
-                            "CreditTrack\n"
+                    "=====================CREDIT TRACK MENU====================\n"
                             + "1. Add a credit card\n"
                             + "2. Remove a credit card\n"
                             + "3. View all credit cards\n"
@@ -66,7 +64,8 @@ public class Main
                             + "7. Make a payment\n"
                             + "8. View transaction history\n"
                             + "9. Save information\n"
-                            + "10. Exit");
+                            + "10. Exit\n"
+                            +"==========================================================");
                             
                     bytChoice = Byte.parseByte(input.nextLine());
                     // Check for values that are not allowed
@@ -91,7 +90,7 @@ public class Main
             
             
             //create a swithc statment that will get users number 1-10 and 
-            //assign it to a specific case
+            //assign it to a specific case// done by alina and daniele
             switch (bytChoice)
             {
                 case 1:
@@ -125,15 +124,81 @@ public class Main
                     
                     //ask for credit limit
                     System.out.println("Enter credit limit:");
-                    dblCreditLimit = Double.parseDouble(input.nextLine());
+                    //error trap
+                    bolError = true;
+                    while (bolError)
+                    {
+                        try
+                        {
+                            dblCreditLimit = Double.parseDouble(input.nextLine());
+                    
+                            if (dblCreditLimit > 0)
+                            {
+                                bolError = false;
+                            }
+                            else
+                            {
+                                System.out.println("Credit limit must be greater than 0. Try again:");
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            System.out.println("Invalid input. Enter a number:");
+                        }
+                    }
                     
                     //ask for current balance
                     System.out.println("Enter current balance:");
-                    dblCurrentBalance = Double.parseDouble(input.nextLine());
+                    //set to true to re do error trap
+                    bolError = true;
+                    //error trap the balance
+                    while (bolError)
+                    {
+                        try
+                        {
+                            dblCurrentBalance = Double.parseDouble(input.nextLine());
+                            
+                            //ceheck if balance is less then 0, check if balance is higher then the crediylimit
+                            if (dblCurrentBalance >= 0 && dblCurrentBalance <= dblCreditLimit)
+                            {
+                                bolError = false;
+                            }
+                            else
+                            {
+                                System.out.println("Balance must be between $0 and your credit limit. Try again:");
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            System.out.println("Invalid input. Enter a number:");
+                        }
+                    }
                     
                     //ask for intrest rate
                     System.out.println("Enter interest rate:");
-                    dblInterestRate = Double.parseDouble(input.nextLine());
+                    
+                    //error trap the interest rate
+                    bolError = true;
+                    while (bolError)
+                    {
+                        try
+                        {
+                            dblInterestRate = Double.parseDouble(input.nextLine());
+                            //check if the intrest is greater than 0 or not
+                            if (dblInterestRate >= 0)
+                            {
+                                bolError = false;
+                            }
+                            else
+                            {
+                                System.out.println("Interest rate cannot be negative. Try again:");
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            System.out.println("Invalid input. Enter a number:");
+                        }
+                    }
                     
                     //create an if sttamnet to see what card type user wants
                     if(bytType==1)
@@ -224,7 +289,7 @@ public class Main
                     else
                     {
                         System.out.println("Enter purchase amount:");
-                        dblAmount = Float.parseFloat(input.nextLine());
+                        dblAmount = Double.parseDouble(input.nextLine());
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
 
@@ -246,7 +311,7 @@ public class Main
                     else
                     {
                         System.out.println("Enter payment amount:");
-                        dblAmount = Float.parseFloat(input.nextLine());
+                        dblAmount = Double.parseDouble(input.nextLine());
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
 
