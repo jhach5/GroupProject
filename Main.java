@@ -241,6 +241,9 @@ public class Main
                     
                         System.out.println("Student card successfully added!");
                     }
+                    System.out.println('\u000C');
+                    break;
+
                     
                 case 2: 
                     //will remove credit card
