@@ -1,3 +1,7 @@
+
+
+/**Credit card class
+
 /**
  * Write a description of class hi here.
  *
@@ -11,44 +15,19 @@ public class CreditCard implements Serializable
     private String strCardHolderName, strBankName; 
     //declare variables of type double
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
-
     //declare array of type string
     private String[][] arrTransactions= new String[100][3];
-
     //declare variable of type byte
-
-
-    private byte bytTransactionsCount;
-    //declare variable of type byte for recursion
-    byte bytIndex;
-
+    private byte bytTransactionsCount=0;
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
-    double dblCurrentBalance, double dblInterestRate, String[][] arrTransactions)
+    double dblCurrentBalance, double dblInterestRate)
     {
         this.strCardHolderName = strCardHolderName;
         this.strBankName = strBankName;
         this.dblCreditLimit = dblCreditLimit;
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
-
-
-        
-        bytTransactionsCount++;
-
-        //set the 2d array indexs to the constantcs 
-        this.arrTransactions= new String[100][3];
-
-        //set the 2d array indexs to the constantcs 
-        this.arrTransactions= new String[100][3];
-
-
-        //set the 2d array indexs to the constantcs 
-        this.arrTransactions= new String[100][3];
-
-        //set the 2d array indexs to the constantcs 
-        this.arrTransactions= new String[100][3];
-
     }
     
     //create a default constructor for creditcard
@@ -134,28 +113,20 @@ public class CreditCard implements Serializable
         return CreditUtilization;
     }
     
-    public void addPurchase(double dblAmount, String strDate)
+    public double purchaseAmount()
     {
-        //add purchase amount to current balance
-        this.dblCurrentBalance = this.dblCurrentBalance + dblAmount;
+        double PurchaseAmount;
         
-        //record the purchase in transaction history
-        addTransaction("Purchase", String.valueOf(dblAmount), strDate);
+        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
+        
+       return PurchaseAmount;
     }
     
+    //method to add any transaction(from main)
     public void addTransaction(String strType, String strAmount, String strDate)
-
     {
-
-        byte printTransactionMain;
-        
-        printTransactionMain = printTransaction(this.bytTransactionsCount, (byte)0);
-    }
-    
-    public byte printTransaction(byte bytTransactionsCount, String strType,
-    String strAmount, String strDate)
-    {
-        if(bytTransactionsCount < arrTransactions.length)
+        //if statement for when transaction limit has been met
+        if (bytTransactionsCount < arrTransactions.length)
         {
             //adds at the transaction number row, and transaction type column
             arrTransactions[bytTransactionsCount][0] = strType;
@@ -180,15 +151,6 @@ public class CreditCard implements Serializable
         printTransaction(0);
     }
     
-    public void makePayment(double dblAmount, String strDate)
-    {
-        //subtract payment from current balance
-        this.dblCurrentBalance = this.dblCurrentBalance - dblAmount;
-    
-        //record payment in transaction history
-        addTransaction("Payment", String.valueOf(dblAmount), strDate);
-    }
-    
     public void printTransaction(int index)
     {
         //base case
@@ -196,7 +158,6 @@ public class CreditCard implements Serializable
         {
             return;
         }
-        
         //this indicates the transaction its at
         System.out.println("Transaction " + (index + 1));
         //column 1 is where transaction types are
@@ -208,7 +169,6 @@ public class CreditCard implements Serializable
         
         //recursive call
         printTransaction(index + 1);
-
     }
     
     public String toString()
@@ -216,4 +176,4 @@ public class CreditCard implements Serializable
         return "The available credit on this card is: " + calculateAvailableCredit()
         + "\nThe Credit Utilization percentage is: " + calculateUtilization();
     }
-} 
+}
