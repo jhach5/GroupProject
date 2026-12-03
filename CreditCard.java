@@ -110,7 +110,7 @@ public class CreditCard implements Serializable
         
         PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
         
-        return PurchaseAmount;
+       return PurchaseAmount;
     }
     
     public void printTransaction()
