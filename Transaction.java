@@ -42,17 +42,17 @@ public class Transaction
         return this.strDate;
     }
     // Converts transaction attributes into a 3-element String array for the 2D history table
-    public String[] toRowArray()
+    public String[] getData()
     {
         String[] arrRow = new String[3];
         arrRow[0] = this.strType;
-        arrRow[1] = String.valueOf(this.dblAmount);
+        arrRow[1] = this.dblAmount + "";
         arrRow[2] = this.strDate;
         return arrRow;
     }
     // Returns a formatted summary string of the transaction
     public String toString()
-    {
+     {
         return this.strType + " | $" + this.dblAmount + " | Date: " + this.strDate;
     }
 }
