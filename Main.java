@@ -238,7 +238,8 @@ public class Main
                     
                         //add card to manager
                         manager.addCard(crd);
-                    
+                        
+                        //output success method
                         System.out.println("Student card successfully added!");
                     }
                     System.out.println('\u000C');
