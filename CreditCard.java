@@ -97,6 +97,11 @@ public class CreditCard implements Serializable
     
     public float calculateUtilization()
     {
+        if(this.dblCreditLimit == 0)
+        {
+            return 0;
+        }
+        
         float CreditUtilization;
         
         CreditUtilization = (float)((this.dblCurrentBalance / this.dblCreditLimit)*100);
@@ -106,16 +111,61 @@ public class CreditCard implements Serializable
     
     public double purchaseAmount()
     {
-        double PurchaseAmount;
+       double PurchaseAmount;
         
-        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
+       PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
         
        return PurchaseAmount;
     }
     
-    public void printTransaction()
+    //method to add any transaction(from main)
+    public void addTransaction(String strType, String strAmount, String strDate)
     {
-        System.out.println(super.toString());
+        //if statement for when transaction limit has been met
+        if (bytTransactionsCount < arrTransactions.length)
+        {
+            //adds at the transaction number row, and transaction type column
+            arrTransactions[bytTransactionsCount][0] = strType;
+            //adds at the transaction number row, and transaction amount column
+            arrTransactions[bytTransactionsCount][1] = strAmount;
+            //adds at the transaction number row, and transaction date column
+            arrTransactions[bytTransactionsCount][2] = strDate;
+
+            //Transaction variable increments
+            bytTransactionsCount++;
+        }
+        else
+        {
+            //if limit is reached, output is printed
+            System.out.println("Transaction limit reached.");
+        }
+    }
+    
+    public void mainPrintTransaction()
+    {
+        //call method and set starting point
+        printTransaction(0);
+    }
+    
+    public void printTransaction(int index)
+    {
+        //base case
+        if(index >= bytTransactionsCount)
+        {
+            return;
+        }
+        
+        //this indicates the transaction its at
+        System.out.println("Transaction " + (index + 1));
+        //column 1 is where transaction types are
+        System.out.println("Transaction type" + arrTransactions[index][0]);
+        //column 2 is where transaction amount is
+        System.out.println("Transaction amount" + arrTransactions[index][1]);
+        //column 3 is where transaction date is 
+        System.out.println("Transaction date" + arrTransactions[index][2] + "\n");
+        
+        //recursive call
+        printTransaction(index + 1);
     }
     
     public String toString()
