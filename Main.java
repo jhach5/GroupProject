@@ -309,51 +309,51 @@ public class Main
                     System.out.println('\u000C');
                     break;
                     
-                case 6:
-                    if (purchaseCard == null)
-                    {
-                        System.out.println("Card not found.");
-                    }
-                    else
-                    {
-                        System.out.println("Enter purchase amount:");
+                // case 6:
+                    // if (purchaseCard == null)
+                    // {
+                        // System.out.println("Card not found.");
+                    // }
+                    // else
+                    // {
+                        // System.out.println("Enter purchase amount:");
     
-                        // Error trap the purchase amount
-                        bolError = true;
-                        while (bolError)
-                        {
-                            try
-                            {
-                                dblAmount = Double.parseDouble(input.nextLine());
+                        // // Error trap the purchase amount
+                        // bolError = true;
+                        // while (bolError)
+                        // {
+                            // try
+                            // {
+                                // dblAmount = Double.parseDouble(input.nextLine());
     
-                                if (dblAmount > 0 && dblAmount <= purchaseCard.calculateAvailableCredit())
-                                {
-                                    bolError = false;
-                                }
-                                else
-                                {
-                                    System.out.println("Purchase must be greater than 0 and cannot exceed available credit. Try again:");
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                System.out.println("Invalid input. Enter a number:");
-                            }
-                        }
+                                // if (dblAmount > 0 && dblAmount <= purchaseCard.calculateAvailableCredit())
+                                // {
+                                    // bolError = false;
+                                // }
+                                // else
+                                // {
+                                    // System.out.println("Purchase must be greater than 0 and cannot exceed available credit. Try again:");
+                                // }
+                            // }
+                            // catch (Exception e)
+                            // {
+                                // System.out.println("Invalid input. Enter a number:");
+                            // }
+                        // }
     
-                        System.out.println("Enter date (YYYY-MM-DD):");
-                        String strDate = input.nextLine();
+                        // System.out.println("Enter date (YYYY-MM-DD):");
+                        // String strDate = input.nextLine();
     
-                        Transaction t = new Transaction("Purchase", dblAmount, strDate);
+                        // Transaction t = new Transaction("Purchase", dblAmount, strDate);
     
-                        purchaseCard.addPurchase(dblAmount, strDate);
+                      // // purchaseCard.addPurchase(dblAmount, strDate);
     
-                        System.out.println("Recorded: " + t);
-                    }
+                        // System.out.println("Recorded: " + t);
+                    // }
     
-                    // Clearing the screen after user input
-                    System.out.println('\u000C');
-                    break;
+                    // // Clearing the screen after user input
+                    // System.out.println('\u000C');
+                    // break;
                         
                 case 7:
                     //makes a payment
@@ -369,13 +369,15 @@ public class Main
                     else
                     {
                         System.out.println("Enter payment amount:");
-                        fltAmount = Float.parseFloat(input.nextLine());
+                        dblAmount = Float.parseFloat(input.nextLine());
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
+                        
+                        Transaction t = new Transaction("Payment", dblAmount, strDate);
                     }
 
-                    Transaction t = new Transaction("Payment", fltAmount, strDate);
-                    paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - fltAmount);
+                    
+                    paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - dblAmount);
                     if (paymentCard == null)
                     {
                         System.out.println("Card not found.");
@@ -412,7 +414,7 @@ public class Main
                 
                         Transaction t = new Transaction("Payment", dblAmount, strDate);
                 
-                        paymentCard.makePayment(dblAmount, strDate);
+                        //paymentCard.makePayment(dblAmount, strDate);
                 
                         System.out.println("Recorded: " + t);
                     }
@@ -432,7 +434,7 @@ public class Main
                     }
                     else
                     {
-                        historyCard.printTransaction();
+                        historyCard.printTransaction(0);
                     }
                     // Clearing the screen after user input
                     System.out.println('\u000C');
