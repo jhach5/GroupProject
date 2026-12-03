@@ -85,6 +85,8 @@ public class Main
                 {
                     System.out.println("Enter a number from 1 to 10.");
                 }
+                
+                
             }
             while (bolError);
             
@@ -212,6 +214,9 @@ public class Main
                         
                         //output success message
                          System.out.println("Credit card successfully added!");
+                         
+                        // Sleep thread to clear screen after user selection 
+                        
                     }
                     else if(bytType==2)
                     {
@@ -219,7 +224,7 @@ public class Main
                         System.out.println("Enter rewards rate");
                         dblRewardRate = Double.parseDouble(input.nextLine());
                         
-                        //create a rewards card
+                        
                     }
                     else if(bytType == 3)
                     {
@@ -236,7 +241,7 @@ public class Main
                     
                         System.out.println("Student card successfully added!");
                     }
-                    break;
+                    
                 case 2: 
                     //will remove credit card
                     System.out.println("Enter bank name to remove:");
@@ -249,7 +254,10 @@ public class Main
                     {
                         System.out.println("Card not found.");
                     }
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 3:
                     // View all credit cards
                     if (manager.getCards().isEmpty())
@@ -269,7 +277,10 @@ public class Main
                             System.out.println("--------------------");
                         }
                     }
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 4: 
                     //will search for a credit card
                     System.out.println("Enter bank name to search:");
@@ -286,11 +297,15 @@ public class Main
                         System.out.println("Card not found.");
                     }
                     break;
+                    
                 case 5:
                     //sort credit cards
                     manager.sortCards();
                     System.out.println("Credit cards sorted by current balance.");
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 6:
                     //will record a purchase
                     System.out.println("Enter bank name:");
@@ -336,7 +351,10 @@ public class Main
                 
                         System.out.println("Recorded: " + t);
                     }
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 7:
                     //makes a payment
                     System.out.println("Enter bank name:");
@@ -382,7 +400,10 @@ public class Main
                 
                         System.out.println("Recorded: " + t);
                     }
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 8:
                     //view transaction history
                     System.out.println("Enter bank name:");
@@ -397,15 +418,23 @@ public class Main
                     {
                         historyCard.mainPrintTransaction();
                     }
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 9:
                     //save info
                     FileManager.saveCards(manager.getCards());
                     System.out.println("Information saved.");
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
+                    
                 case 10:
                     //will exit system
                     System.out.println("Thank you for using CreditTrack!");
+                    //Clearing the screen after user input
+                    System.out.println('\u000C');
                     break;
             }
         }while(bytChoice!=10);
