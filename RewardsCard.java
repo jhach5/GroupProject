@@ -14,7 +14,29 @@ public class RewardsCard extends CreditCard
         super(strCardHolderName, strBankName, dblCreditLimit, 
         dblCurrentBalance, dblInterestRate);
         
-        this.dblRewards = dblRewards;
+
+        public double getRewards()
+        {
+            return this.dblRewards;
+        }
+        
+        //computes the cashback rewards earned for a given purchase amount
+        public double calculateRewards(double dblAmount)
+        {
+
+        }
+        
+
+
+    @override
+    public void addPurchase()
+    {
+
+        double totalCredit;
+            
+        totalCredit = (this.dblRewards + super.dblCurrentBalance);
+
+
     }
     
     public double getRewards()

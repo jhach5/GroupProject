@@ -11,19 +11,44 @@ public class CreditCard implements Serializable
     private String strCardHolderName, strBankName; 
     //declare variables of type double
     private double dblCreditLimit, dblCurrentBalance, dblInterestRate;
+
     //declare array of type string
     private String[][] arrTransactions= new String[100][3];
+
     //declare variable of type byte
-    private byte bytTransactionsCount=0;
+
+
+    private byte bytTransactionsCount;
+    //declare variable of type byte for recursion
+    byte bytIndex;
+
     
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
-    double dblCurrentBalance, double dblInterestRate)
+    double dblCurrentBalance, double dblInterestRate, String[][] arrTransactions)
     {
         this.strCardHolderName = strCardHolderName;
         this.strBankName = strBankName;
         this.dblCreditLimit = dblCreditLimit;
         this.dblCurrentBalance = dblCurrentBalance;
         this.dblInterestRate = dblInterestRate;
+
+
+        
+        bytTransactionsCount++;
+
+        //set the 2d array indexs to the constantcs 
+        this.arrTransactions= new String[100][3];
+
+        //set the 2d array indexs to the constantcs 
+        this.arrTransactions= new String[100][3];
+
+
+        //set the 2d array indexs to the constantcs 
+        this.arrTransactions= new String[100][3];
+
+        //set the 2d array indexs to the constantcs 
+        this.arrTransactions= new String[100][3];
+
     }
     
     //create a default constructor for creditcard
@@ -118,11 +143,19 @@ public class CreditCard implements Serializable
         addTransaction("Purchase", String.valueOf(dblAmount), strDate);
     }
     
-    //method to add any transaction(from main)
     public void addTransaction(String strType, String strAmount, String strDate)
+
     {
-        //if statement for when transaction limit has been met
-        if (bytTransactionsCount < arrTransactions.length)
+
+        byte printTransactionMain;
+        
+        printTransactionMain = printTransaction(this.bytTransactionsCount, (byte)0);
+    }
+    
+    public byte printTransaction(byte bytTransactionsCount, String strType,
+    String strAmount, String strDate)
+    {
+        if(bytTransactionsCount < arrTransactions.length)
         {
             //adds at the transaction number row, and transaction type column
             arrTransactions[bytTransactionsCount][0] = strType;
@@ -175,6 +208,7 @@ public class CreditCard implements Serializable
         
         //recursive call
         printTransaction(index + 1);
+
     }
     
     public String toString()
