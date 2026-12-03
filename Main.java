@@ -221,6 +221,21 @@ public class Main
                         
                         //create a rewards card
                     }
+                    else if(bytType == 3)
+                    {
+                        //ask for school name
+                        System.out.println("Enter school name:");
+                        strSchoolName = input.nextLine();
+                    
+                        //create a student card
+                        StudentCard crd = new StudentCard(strCardHolderName, strBankName,
+                        dblCreditLimit, dblCurrentBalance, dblInterestRate, strSchoolName);
+                    
+                        //add card to manager
+                        manager.addCard(crd);
+                    
+                        System.out.println("Student card successfully added!");
+                    }
                     break;
                 case 2: 
                     //will remove credit card
@@ -277,11 +292,10 @@ public class Main
                     System.out.println("Credit cards sorted by current balance.");
                     break;
                 case 6:
-                    //will record a purcahse
+                    //will record a purchase
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
                     CreditCard purchaseCard = manager.searchCard(strSearch);
-
                     if (purchaseCard == null)
                     {
                         System.out.println("Card not found.");
@@ -289,12 +303,37 @@ public class Main
                     else
                     {
                         System.out.println("Enter purchase amount:");
-                        dblAmount = Double.parseDouble(input.nextLine());
+                
+                        //error trap the purchase amount
+                        bolError = true;
+                        while (bolError)
+                        {
+                            try
+                            {
+                                dblAmount = Double.parseDouble(input.nextLine());
+                
+                                if (dblAmount > 0 && dblAmount <= purchaseCard.calculateAvailableCredit())
+                                {
+                                    bolError = false;
+                                }
+                                else
+                                {
+                                    System.out.println("Purchase must be greater than 0 and cannot exceed available credit. Try again:");
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                System.out.println("Invalid input. Enter a number:");
+                            }
+                        }
+                
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
-
+                
                         Transaction t = new Transaction("Purchase", dblAmount, strDate);
-                        purchaseCard.setCurrentBalance(purchaseCard.getCurrentBalance() + dblAmount);
+                
+                        purchaseCard.addPurchase(dblAmount, strDate);
+                
                         System.out.println("Recorded: " + t);
                     }
                     break;
@@ -303,7 +342,6 @@ public class Main
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
                     CreditCard paymentCard = manager.searchCard(strSearch);
-
                     if (paymentCard == null)
                     {
                         System.out.println("Card not found.");
@@ -311,28 +349,53 @@ public class Main
                     else
                     {
                         System.out.println("Enter payment amount:");
-                        dblAmount = Double.parseDouble(input.nextLine());
+                
+                        //error trap the payment amount
+                        bolError = true;
+                        while (bolError)
+                        {
+                            try
+                            {
+                                dblAmount = Double.parseDouble(input.nextLine());
+                
+                                if (dblAmount > 0 && dblAmount <= paymentCard.getCurrentBalance())
+                                {
+                                    bolError = false;
+                                }
+                                else
+                                {
+                                    System.out.println("Payment must be greater than 0 and cannot exceed current balance. Try again:");
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                System.out.println("Invalid input. Enter a number:");
+                            }
+                        }
+                
                         System.out.println("Enter date (YYYY-MM-DD):");
                         String strDate = input.nextLine();
-
+                
                         Transaction t = new Transaction("Payment", dblAmount, strDate);
-                        paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - dblAmount);
+                
+                        paymentCard.makePayment(dblAmount, strDate);
+                
                         System.out.println("Recorded: " + t);
                     }
                     break;
                 case 8:
-                    //view transaction history 
+                    //view transaction history
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
                     CreditCard historyCard = manager.searchCard(strSearch);
-
+                
                     if (historyCard == null)
                     {
                         System.out.println("Card not found.");
                     }
                     else
                     {
-                        historyCard.printTransaction();
+                        historyCard.mainPrintTransaction();
                     }
                     break;
                 case 9:

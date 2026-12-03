@@ -109,13 +109,13 @@ public class CreditCard implements Serializable
         return CreditUtilization;
     }
     
-    public double purchaseAmount()
+    public void addPurchase(double dblAmount, String strDate)
     {
-       double PurchaseAmount;
+        //add purchase amount to current balance
+        this.dblCurrentBalance = this.dblCurrentBalance + dblAmount;
         
-       PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
-        
-       return PurchaseAmount;
+        //record the purchase in transaction history
+        addTransaction("Purchase", String.valueOf(dblAmount), strDate);
     }
     
     //method to add any transaction(from main)
@@ -145,6 +145,15 @@ public class CreditCard implements Serializable
     {
         //call method and set starting point
         printTransaction(0);
+    }
+    
+    public void makePayment(double dblAmount, String strDate)
+    {
+        //subtract payment from current balance
+        this.dblCurrentBalance = this.dblCurrentBalance - dblAmount;
+    
+        //record payment in transaction history
+        addTransaction("Payment", String.valueOf(dblAmount), strDate);
     }
     
     public void printTransaction(int index)
