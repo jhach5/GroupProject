@@ -9,7 +9,7 @@
  * @version (Dec 1)
  */
 import java.io.Serializable;
-public class CreditCard implements Serializable 
+public class CreditCard extends Transaction implements Serializable 
 {
     //declare variables of type string
     private String strCardHolderName, strBankName; 

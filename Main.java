@@ -1,9 +1,7 @@
 /**
  * Description:
  * main(): Loads the saved cards, creates the menu and handles the user's choices.
-<<<<<<< HEAD
  *
-=======
  * 
 >>>>>>> ce2e9027cc2efe31f616f5b87fd10d753a1c872b
  * @author (Kathiron Logeesan, and alina)
