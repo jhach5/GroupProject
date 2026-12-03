@@ -1,3 +1,7 @@
+
+
+/**Credit card class
+
 /**
  * Write a description of class hi here.
  *
@@ -109,13 +113,13 @@ public class CreditCard implements Serializable
         return CreditUtilization;
     }
     
-    public void addPurchase(double dblAmount, String strDate)
+    public double purchaseAmount()
     {
-        //add purchase amount to current balance
-        this.dblCurrentBalance = this.dblCurrentBalance + dblAmount;
+        double PurchaseAmount;
         
-        //record the purchase in transaction history
-        addTransaction("Purchase", String.valueOf(dblAmount), strDate);
+        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
+        
+       return PurchaseAmount;
     }
     
     //method to add any transaction(from main)
@@ -147,15 +151,6 @@ public class CreditCard implements Serializable
         printTransaction(0);
     }
     
-    public void makePayment(double dblAmount, String strDate)
-    {
-        //subtract payment from current balance
-        this.dblCurrentBalance = this.dblCurrentBalance - dblAmount;
-    
-        //record payment in transaction history
-        addTransaction("Payment", String.valueOf(dblAmount), strDate);
-    }
-    
     public void printTransaction(int index)
     {
         //base case
@@ -163,7 +158,6 @@ public class CreditCard implements Serializable
         {
             return;
         }
-        
         //this indicates the transaction its at
         System.out.println("Transaction " + (index + 1));
         //column 1 is where transaction types are
@@ -182,4 +176,4 @@ public class CreditCard implements Serializable
         return "The available credit on this card is: " + calculateAvailableCredit()
         + "\nThe Credit Utilization percentage is: " + calculateUtilization();
     }
-} 
+}

@@ -4,6 +4,7 @@
  * and transaction date
  * 
  * @author (Daniele)
+ * @version (a version number or a date)
  * @version (Dec 1, 2026)
  */
 public class Transaction
@@ -20,7 +21,9 @@ public class Transaction
         this.strDate = "unknown";
     }
     // Default constructor initializes fields with placeholder values
+
     public Transaction(String strType, double dblAmount, String strDate)
+
     {
         this.strType = strType;
         this.dblAmount = dblAmount;
@@ -32,7 +35,9 @@ public class Transaction
         return this.strType;
     }
     // Returns the monetary amount of the transaction
+
     public double getAmount()
+
     {
         return this.dblAmount;
     }
@@ -42,17 +47,17 @@ public class Transaction
         return this.strDate;
     }
     // Converts transaction attributes into a 3-element String array for the 2D history table
-    public String[] toRowArray()
+    public String[] getData()
     {
         String[] arrRow = new String[3];
         arrRow[0] = this.strType;
-        arrRow[1] = String.valueOf(this.dblAmount);
+        arrRow[1] = this.dblAmount + "";
         arrRow[2] = this.strDate;
         return arrRow;
     }
     // Returns a formatted summary string of the transaction
     public String toString()
-    {
+     {
         return this.strType + " | $" + this.dblAmount + " | Date: " + this.strDate;
     }
 }

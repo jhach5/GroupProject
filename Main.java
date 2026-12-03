@@ -1,7 +1,11 @@
 /**
  * Description:
  * main(): Loads the saved cards, creates the menu and handles the user's choices.
+<<<<<<< HEAD
+ *
+=======
  * 
+>>>>>>> ce2e9027cc2efe31f616f5b87fd10d753a1c872b
  * @author (Kathiron Logeesan, and alina)
  * @version (Dec, 1,2026)
  */
@@ -311,6 +315,26 @@ public class Main
                     break;
                     
                 case 6:
+<<<<<<< HEAD
+                    //will record a purcahse
+                    System.out.println("Enter bank name:");
+                    strSearch = input.nextLine();
+                    CreditCard purchaseCard = manager.searchCard(strSearch);
+
+                    if (purchaseCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        System.out.println("Enter purchase amount:");
+                        fltAmount = Float.parseFloat(input.nextLine());
+                        System.out.println("Enter date (YYYY-MM-DD):");
+                        String strDate = input.nextLine();
+
+                        Transaction t = new Transaction("Purchase", fltAmount, strDate);
+                        purchaseCard.setCurrentBalance(purchaseCard.getCurrentBalance() + fltAmount);
+=======
                     //will record a purchase
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
@@ -353,6 +377,7 @@ public class Main
                 
                         purchaseCard.addPurchase(dblAmount, strDate);
                 
+>>>>>>> ce2e9027cc2efe31f616f5b87fd10d753a1c872b
                         System.out.println("Recorded: " + t);
                     }
                     //Clearing the screen after user input
@@ -364,6 +389,22 @@ public class Main
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
                     CreditCard paymentCard = manager.searchCard(strSearch);
+<<<<<<< HEAD
+
+                    if (paymentCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        System.out.println("Enter payment amount:");
+                        fltAmount = Float.parseFloat(input.nextLine());
+                        System.out.println("Enter date (YYYY-MM-DD):");
+                        String strDate = input.nextLine();
+
+                        Transaction t = new Transaction("Payment", fltAmount, strDate);
+                        paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - fltAmount);
+=======
                     if (paymentCard == null)
                     {
                         System.out.println("Card not found.");
@@ -402,6 +443,7 @@ public class Main
                 
                         paymentCard.makePayment(dblAmount, strDate);
                 
+>>>>>>> ce2e9027cc2efe31f616f5b87fd10d753a1c872b
                         System.out.println("Recorded: " + t);
                     }
                     //Clearing the screen after user input
@@ -409,6 +451,20 @@ public class Main
                     break;
                     
                 case 8:
+<<<<<<< HEAD
+                    //view transaction history 
+                    System.out.println("Enter bank name:");
+                    strSearch = input.nextLine();
+                    CreditCard historyCard = manager.searchCard(strSearch);
+
+                    if (historyCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        historyCard.printTransaction();
+=======
                     //view transaction history
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
@@ -421,6 +477,7 @@ public class Main
                     else
                     {
                         historyCard.mainPrintTransaction();
+>>>>>>> ce2e9027cc2efe31f616f5b87fd10d753a1c872b
                     }
                     //Clearing the screen after user input
                     System.out.println('\u000C');
