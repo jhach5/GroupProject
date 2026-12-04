@@ -8,6 +8,8 @@
  * @author (Jad Hachem)
  * @version (Dec 1)
  */
+
+//import serializable 
 import java.io.Serializable;
 public class CreditCard extends Transaction implements Serializable 
 {
@@ -20,6 +22,7 @@ public class CreditCard extends Transaction implements Serializable
     //declare variable of type byte
     private byte bytTransactionsCount=0;
     
+    //create constructor methods
     CreditCard(String strCardHolderName, String strBankName, double dblCreditLimit,
     double dblCurrentBalance, double dblInterestRate)
     {
