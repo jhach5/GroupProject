@@ -357,12 +357,12 @@ public class Main
                     //will search for a credit card
                     System.out.println("Enter bank name to search:");
                     strSearch = input.nextLine();
-                    CreditCard found = manager.searchCard(strSearch);
-                    if (found != null)
+                    CreditCard isfound = manager.searchCard(strSearch);
+                    if (isfound != null)
                     {
-                        System.out.println(found);
-                        System.out.println("Available Credit: $" + found.calculateAvailableCredit());
-                        System.out.println("Utilization: " + found.calculateUtilization() + "%");
+                        System.out.println(isfound);
+                        System.out.println("Available Credit: $" + isfound.calculateAvailableCredit());
+                        System.out.println("Utilization: " + isfound.calculateUtilization() + "%");
                     }
                     else
                     {
@@ -376,6 +376,7 @@ public class Main
                         // Restore interrupted status
                         Thread.currentThread().interrupt();
                     }
+                    //clear stream
                     System.out.println('\u000C');
                     break;
                     
