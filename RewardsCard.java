@@ -1,27 +1,44 @@
 
 
 /**
- * Write a description of class RewardsCard here.
+ * 
+ * This class contains information and calculations needed for the
+ * rewards card. This class bring in the instance variables from credit
+ * card class. Methods are created in order to run the calculations for
+ * the rewards card.
  *
  * @author (Jad Hachem)
- * @version (a version number or a date)
+ * @version (12/4/2026)
  */
+//extend credit card class
 public class RewardsCard extends CreditCard
 {
+        //declare private variable of type double
         private double dblRewards;
     
+        //create constructors method that brings in variables 
+        //from creditCard class and dblRewards
         RewardsCard(String strCardHolderName, String strBankName, double dblCreditLimit,
         double dblCurrentBalance, double dblInterestRate, double dblRewards)
         {
+            //use super to bring in variables from creditCard class
             super(strCardHolderName, strBankName, dblCreditLimit, 
             dblCurrentBalance, dblInterestRate);
             
+            //set variable to parameter
             this.dblRewards = dblRewards;
         }
         
+        //create getter for Rewards
         public double getRewards()
         {
             return this.dblRewards;
+        }
+        
+        //create setter for rewards
+        public void setRewards(double Rewards)
+        {
+            this.dblRewards = dblRewards;
         }
         
         //computes the cashback rewards earned for a given purchase amount
@@ -54,6 +71,7 @@ public class RewardsCard extends CreditCard
             addTransaction("Purchase", "" + dblAmount, "Purchase Date");
         }
         
+        //create toString 
         public String toString()
         {
             return super.toString() + "\nRewards Rate: " + this.dblRewards;
