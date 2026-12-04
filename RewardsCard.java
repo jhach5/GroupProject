@@ -53,6 +53,11 @@ public class RewardsCard extends CreditCard
             //credit card class.
             addTransaction("Purchase", "" + dblAmount, "Purchase Date");
         }
+        
+        public String toString()
+        {
+            return super.toString() + "\nRewards Rate: " + this.dblRewards;
+        }
     
     }
 

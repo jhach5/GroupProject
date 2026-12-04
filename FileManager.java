@@ -70,13 +70,12 @@ public class FileManager
         }
         catch (FileNotFoundException e)
         {
-            System.out.println("Error: Cannot open file for reading");
             //retirn array so if no credit cards it just retunrs empty arratlist fro all
+            //no dave file exist so just return new array
             return new ArrayList<CreditCard>();
         }
         catch (IOException e)
         {
-            System.out.println("Error: Cannot read from file");
             return new ArrayList<CreditCard>();
         }
         catch (ClassNotFoundException e)
