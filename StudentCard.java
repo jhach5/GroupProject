@@ -46,6 +46,6 @@ public class StudentCard extends CreditCard
    //create a toString for the studentCard
    public String toString()
    {
-       return super.toString()+ "School Name: "+this.strSchoolName;
+       return super.toString()+ "\nSchool Name: "+this.strSchoolName;
    }
 }

@@ -29,6 +29,7 @@ public class Main
         String strBankName;
         String strSchoolName;
         String strSearch;
+        String strDate="";
     
         // Numbers entered by the user
         double dblCreditLimit = 0;
@@ -101,28 +102,39 @@ public class Main
                     System.out.println("1. Regular Card");
                     System.out.println("2. Rewards Card");
                     System.out.println("3. Student Card");
+                
                     //parse to byte for scanner 
-                    bytType = Byte.parseByte(input.nextLine());
-                    
-                    //create a while loop to ensure user is putting
-                    //valid choices 
-                    while(bytType <1 || bytType>3)
+                    bolError = true;
+                    while (bolError)
                     {
-                        //create the error message
-                        System.out.println("Invalid choice. Enter 1, 2, or 3");
-                        //parse to a byte again
-                        bytType = Byte.parseByte(input.nextLine());
+                        try
+                        {
+                            bytType = Byte.parseByte(input.nextLine());
+                
+                            if (bytType >= 1 && bytType <= 3)
+                            {
+                                bolError = false;
+                            }
+                            else
+                            {
+                                System.out.println("Invalid choice. Enter 1, 2, or 3");
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            System.out.println("Invalid input. Enter 1, 2, or 3");
+                        }
                     }
-                    
+                
                     // Ask the user for there info
                     //ask for name 
                     System.out.println("Enter cardholder name:");
                     strCardHolderName = input.nextLine();
-                    
+                
                     //ask for bank name
                     System.out.println("Enter bank name:");
                     strBankName = input.nextLine();
-                    
+                
                     //ask for credit limit
                     System.out.println("Enter credit limit:");
                     //error trap
@@ -132,7 +144,7 @@ public class Main
                         try
                         {
                             dblCreditLimit = Double.parseDouble(input.nextLine());
-                    
+                
                             if (dblCreditLimit > 0)
                             {
                                 bolError = false;
@@ -147,7 +159,7 @@ public class Main
                             System.out.println("Invalid input. Enter a number:");
                         }
                     }
-                    
+                
                     //ask for current balance
                     System.out.println("Enter current balance:");
                     //set to true to re do error trap
@@ -158,8 +170,8 @@ public class Main
                         try
                         {
                             dblCurrentBalance = Double.parseDouble(input.nextLine());
-                            
-                            //ceheck if balance is less then 0, check if balance is higher then the crediylimit
+                
+                            //check if balance is less than 0 or higher than credit limit
                             if (dblCurrentBalance >= 0 && dblCurrentBalance <= dblCreditLimit)
                             {
                                 bolError = false;
@@ -174,10 +186,10 @@ public class Main
                             System.out.println("Invalid input. Enter a number:");
                         }
                     }
-                    
-                    //ask for intrest rate
+                
+                    //ask for interest rate
                     System.out.println("Enter interest rate:");
-                    
+                
                     //error trap the interest rate
                     bolError = true;
                     while (bolError)
@@ -185,7 +197,7 @@ public class Main
                         try
                         {
                             dblInterestRate = Double.parseDouble(input.nextLine());
-                            //check if the intrest is greater than 0 or not
+                
                             if (dblInterestRate >= 0)
                             {
                                 bolError = false;
@@ -200,47 +212,84 @@ public class Main
                             System.out.println("Invalid input. Enter a number:");
                         }
                     }
-                    
-                    //create an if sttamnet to see what card type user wants
-                    if(bytType==1)
+                
+                    //create an if statement to see what card type user wants
+                    if (bytType == 1)
                     {
-                        //create nthe credit card son
-                        CreditCard crd= new CreditCard(strCardHolderName, strBankName, 
+                        //create the credit card
+                        CreditCard crd = new CreditCard(strCardHolderName, strBankName,
                         dblCreditLimit, dblCurrentBalance, dblInterestRate);
-                        
-                        //add the card to the manger arraylist
+                
+                        //add the card to the manager arraylist
                         manager.addCard(crd);
-                        
+                
                         //output success message
-                         System.out.println("Credit card successfully added!");
-                         
-                        // Sleep thread to clear screen after user selection 
-                        
+                        System.out.println("Credit card successfully added!");
                     }
-                    else if(bytType==2)
+                    else if (bytType == 2)
                     {
-                        //ask user for rewards rate
-                        System.out.println("Enter rewards rate");
-                        dblRewardRate = Double.parseDouble(input.nextLine());
-                        
-                        
+                        // Ask user for rewards rate
+                        System.out.println("Enter rewards rate:");
+                
+                        // Error trap for rewards rate
+                        bolError = true;
+                        while (bolError)
+                        {
+                            try
+                            {
+                                dblRewardRate = Double.parseDouble(input.nextLine());
+                
+                                if (dblRewardRate >= 0)
+                                {
+                                    bolError = false;
+                                }
+                                else
+                                {
+                                    System.out.println("Rewards rate cannot be negative. Try again:");
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                System.out.println("Invalid input. Enter a number:");
+                            }
+                        }
+                
+                        // Create rewards card
+                        RewardsCard crd = new RewardsCard(strCardHolderName, strBankName,
+                        dblCreditLimit, dblCurrentBalance, dblInterestRate, dblRewardRate);
+                
+                        // Add card to manager
+                        manager.addCard(crd);
+                
+                        // Display success message
+                        System.out.println("Rewards card successfully added!");
                     }
-                    else if(bytType == 3)
+                    else if (bytType == 3)
                     {
                         //ask for school name
                         System.out.println("Enter school name:");
                         strSchoolName = input.nextLine();
-                    
+                
                         //create a student card
                         StudentCard crd = new StudentCard(strCardHolderName, strBankName,
                         dblCreditLimit, dblCurrentBalance, dblInterestRate, strSchoolName);
-                    
+                
                         //add card to manager
                         manager.addCard(crd);
-                        
-                        //output success method
+                
+                        //output success message
                         System.out.println("Student card successfully added!");
                     }
+                
+                    System.out.println("To save your information select 9 on menu!");
+                    //take user back to menu
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        Thread.sleep(4000);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                
                     System.out.println('\u000C');
                     break;
 
@@ -257,6 +306,16 @@ public class Main
                     {
                         System.out.println("Card not found.");
                     }
+                    
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+                    
                     //Clearing the screen after user input
                     System.out.println('\u000C');
                     break;
@@ -280,6 +339,16 @@ public class Main
                             System.out.println("--------------------");
                         }
                     }
+                    
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(7000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+                    
                     //Clearing the screen after user input
                     System.out.println('\u000C');
                     break;
@@ -299,108 +368,63 @@ public class Main
                     {
                         System.out.println("Card not found.");
                     }
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+                    System.out.println('\u000C');
                     break;
                     
                 case 5:
                     //sort credit cards
                     manager.sortCards();
                     System.out.println("Credit cards sorted by current balance.");
+                    
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+                    
                     //Clearing the screen after user input
                     System.out.println('\u000C');
                     break;
                     
-                // case 6:
-                    // if (purchaseCard == null)
-                    // {
-                        // System.out.println("Card not found.");
-                    // }
-                    // else
-                    // {
-                        // System.out.println("Enter purchase amount:");
-    
-                        // // Error trap the purchase amount
-                        // bolError = true;
-                        // while (bolError)
-                        // {
-                            // try
-                            // {
-                                // dblAmount = Double.parseDouble(input.nextLine());
-    
-                                // if (dblAmount > 0 && dblAmount <= purchaseCard.calculateAvailableCredit())
-                                // {
-                                    // bolError = false;
-                                // }
-                                // else
-                                // {
-                                    // System.out.println("Purchase must be greater than 0 and cannot exceed available credit. Try again:");
-                                // }
-                            // }
-                            // catch (Exception e)
-                            // {
-                                // System.out.println("Invalid input. Enter a number:");
-                            // }
-                        // }
-    
-                        // System.out.println("Enter date (YYYY-MM-DD):");
-                        // String strDate = input.nextLine();
-    
-                        // Transaction t = new Transaction("Purchase", dblAmount, strDate);
-    
-                      // // purchaseCard.addPurchase(dblAmount, strDate);
-    
-                        // System.out.println("Recorded: " + t);
-                    // }
-    
-                    // // Clearing the screen after user input
-                    // System.out.println('\u000C');
-                    // break;
-                        
-                case 7:
-                    //makes a payment
+                case 6:
+                    // Record a purchase
                     System.out.println("Enter bank name:");
                     strSearch = input.nextLine();
-                    CreditCard paymentCard = manager.searchCard(strSearch);
+                    CreditCard purchaseCard = manager.searchCard(strSearch);
 
-
-                    if (paymentCard == null)
+                    if (purchaseCard == null)
                     {
                         System.out.println("Card not found.");
                     }
                     else
                     {
-                        System.out.println("Enter payment amount:");
-                        dblAmount = Float.parseFloat(input.nextLine());
-                        System.out.println("Enter date (YYYY-MM-DD):");
-                        String strDate = input.nextLine();
-                        
-                        Transaction t = new Transaction("Payment", dblAmount, strDate);
-                    }
+                        System.out.println("Enter purchase amount:");
 
-                    
-                    paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - dblAmount);
-                    if (paymentCard == null)
-                    {
-                        System.out.println("Card not found.");
-                    }
-                    else
-                    {
-                        System.out.println("Enter payment amount:");
-                
-                        //error trap the payment amount
                         bolError = true;
                         while (bolError)
                         {
                             try
                             {
                                 dblAmount = Double.parseDouble(input.nextLine());
-                
-                                if (dblAmount > 0 && dblAmount <= paymentCard.getCurrentBalance())
+
+                                if (dblAmount > 0 && dblAmount <= purchaseCard.calculateAvailableCredit())
                                 {
                                     bolError = false;
                                 }
                                 else
                                 {
-                                    System.out.println("Payment must be greater than 0 and cannot exceed current balance. Try again:");
+                                    System.out.println("Purchase must be greater than 0 and cannot exceed available credit. Try again:");
                                 }
                             }
                             catch (Exception e)
@@ -408,17 +432,123 @@ public class Main
                                 System.out.println("Invalid input. Enter a number:");
                             }
                         }
-                
-                        System.out.println("Enter date (YYYY-MM-DD):");
-                        String strDate = input.nextLine();
-                
-                        Transaction t = new Transaction("Payment", dblAmount, strDate);
-                
-                        //paymentCard.makePayment(dblAmount, strDate);
-                
+
+                        System.out.println("Enter purchase date:");
+
+                        bolError = true;
+                        while (bolError)
+                        {
+                            strDate = input.nextLine();
+                        
+                            if (!strDate.equals(""))
+                            {
+                                bolError = false;
+                            }
+                            else
+                            {
+                                System.out.println("Date cannot be empty. Enter purchase date:");
+                            }
+                        }
+
+                        // Create transaction
+                        Transaction t = new Transaction("Purchase", dblAmount, strDate);
+
+                        // Update balance
+                        purchaseCard.setCurrentBalance(purchaseCard.getCurrentBalance() + t.getAmount());
+
+                        // Add transaction to history
+                        purchaseCard.addTransaction(t.getType(), Double.toString(t.getAmount()), t.getDate());
+
                         System.out.println("Recorded: " + t);
                     }
-                    //Clearing the screen after user input
+                    
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+
+                    System.out.println('\u000C');
+                    break;
+                        
+                case 7:
+                    
+                    System.out.println("Enter bank name:");
+                    strSearch = input.nextLine();
+                    CreditCard paymentCard = manager.searchCard(strSearch);
+
+                    if (paymentCard == null)
+                    {
+                        System.out.println("Card not found.");
+                    }
+                    else
+                    {
+                        System.out.println("Enter payment amount:");
+    
+                        // Error trap for payment amount
+                        bolError = true;
+                        while (bolError)
+                        {
+                            try
+                            {
+                                dblAmount = Double.parseDouble(input.nextLine());
+    
+                                if (dblAmount > 0 && dblAmount <= paymentCard.getCurrentBalance())
+                                {
+                                    bolError = false;
+                                }
+                                else
+                                {
+                                    System.out.println("Payment must be greater than 0 and cannot exceed the current balance. Try again:");
+                                }
+                            }
+                            catch (NumberFormatException e)
+                            {
+                                System.out.println("Invalid amount. Enter a number:");
+                            }
+                        }
+    
+                        System.out.println("Enter payment date:");
+
+                        bolError = true;
+                        while (bolError)
+                        {
+                            strDate = input.nextLine();
+                        
+                            if (!strDate.equals(""))
+                            {
+                                bolError = false;
+                            }
+                            else
+                            {
+                                System.out.println("Date cannot be empty. Enter payment date:");
+                            }
+                        }
+    
+                        // Create transaction
+                        Transaction t = new Transaction("Payment", dblAmount, strDate);
+    
+                        // Update current balance
+                        paymentCard.setCurrentBalance(paymentCard.getCurrentBalance() - t.getAmount());
+    
+                        // Add payment to transaction history
+                        paymentCard.addTransaction(t.getType(), Double.toString(t.getAmount()), t.getDate());
+    
+                        System.out.println("Recorded: " + t);
+                    }
+                    
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+    
                     System.out.println('\u000C');
                     break;
                     
@@ -436,21 +566,38 @@ public class Main
                     {
                         historyCard.printTransaction(0);
                     }
+                    
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
+                    
                     // Clearing the screen after user input
                     System.out.println('\u000C');
                     break;
                             
-                                       case 9:
+                case 9:
                     // Save info
                     FileManager.saveCards(manager.getCards());
                     System.out.println("Information saved.");
+                    System.out.println("Taking you back to menu....");
+                    try {
+                        // Pauses execution for 2 seconds (2000 milliseconds)
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        // Restore interrupted status
+                        Thread.currentThread().interrupt();
+                    }
                     System.out.println('\u000C');
                     break;
 
                 case 10:
                     // Exit system
                     System.out.println("Thank you for using CreditTrack!");
-                    System.out.println('\u000C');
                     break;
             } // Ends switch
 

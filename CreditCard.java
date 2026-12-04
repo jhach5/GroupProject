@@ -9,7 +9,7 @@
  * @version (Dec 1)
  */
 import java.io.Serializable;
-public class CreditCard extends Transaction implements Serializable 
+public class CreditCard implements Serializable 
 {
     //declare variables of type string
     private String strCardHolderName, strBankName; 
@@ -113,13 +113,13 @@ public class CreditCard extends Transaction implements Serializable
         return CreditUtilization;
     }
     
-    public double purchaseAmount()
+    public double purchaseAmount(double dblAmount)
     {
         double PurchaseAmount;
-        
-        PurchaseAmount = (this.dblCurrentBalance + super.getAmount());
-        
-       return PurchaseAmount;
+    
+        PurchaseAmount = this.dblCurrentBalance + dblAmount;
+    
+        return PurchaseAmount;
     }
     
     //method to add any transaction(from main)
